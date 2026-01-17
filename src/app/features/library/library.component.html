@@ -1,1 +1,22 @@
-<p>library works!</p>
+<div class="container">
+  <div class="search-bar">
+    <input #search (input)="0" placeholder="Rechercher titre ou artiste...">
+    <select #cat (change)="0">
+      <option value="all">Toutes les catégories</option>
+      <option value="pop">Pop</option>
+      <option value="rap">Rap</option>
+      <option value="rock">Rock</option>
+    </select>
+  </div>
+
+  <div class="grid">
+    <div *ngFor="let track of trackService.tracks() | filterTracks:search.value:cat.value" class="card">
+      <h3>{{ track.title }}</h3>
+      <p>{{ track.artist }} | <small>{{ track.category }}</small></p>
+      <div class="actions">
+        <button (click)="player.play(track)">▶ Lire</button>
+        <button (click)="trackService.deleteTrack(track.id)" class="btn-delete">🗑</button>
+      </div>
+    </div>
+  </div>
+</div>
