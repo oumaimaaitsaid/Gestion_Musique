@@ -34,5 +34,16 @@ export class TrackService {
   }
 
 
+  async deleteTrack(id: string) {
+    try {
+      const db = await this.storage.openDB();
+      const tx = db.transaction('tracks', 'readwrite');
+      await tx.objectStore('tracks').delete(id);
 
+
+      this.tracksState.update(prev => prev.filter(t => t.id !== id));
+    } catch (error) {
+      console.error('Erreur lors de la suppression:', error);
+    }
+  }
 }
