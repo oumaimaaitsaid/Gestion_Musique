@@ -28,7 +28,10 @@ export class TrackService {
   }
 
 
-
+  async loadTracks() {
+    const data = await this.storage.getAllTracks();
+    this.tracksState.set(data);
+  }
 
 
 
