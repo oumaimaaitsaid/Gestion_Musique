@@ -1,1 +1,32 @@
-<p>players works!</p>
+<div class="player-bar" *ngIf="player.currentTrack()">
+  <div class="track-info">
+    <strong>{{ player.currentTrack()?.title }}</strong>
+    <span>{{ player.currentTrack()?.artist }}</span>
+  </div>
+
+  <div class="controls">
+    <button (click)="player.toggle()">
+      {{ player.isPlaying() ? '⏸ Pause' : '▶ Play' }}
+    </button>
+
+    <input
+      type="range"
+      [min]="0"
+      [max]="player.duration()"
+      [value]="player.currentTime()"
+      (input)="onSeek($event)"
+      class="progress-bar"
+    >
+    <span class="time">{{ player.currentTime() | number:'1.0-0' }}s</span>
+  </div>
+
+  <div class="volume-control">
+    <span>🔊</span>
+    <input
+      type="range"
+      min="0" max="1" step="0.1"
+      [value]="player.volume()"
+      (input)="onVolumeChange($event)"
+    >
+  </div>
+</div>
