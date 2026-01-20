@@ -1,15 +1,16 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { AudioPlayerService } from '../../../core/services/audio-player.service';
 
 @Component({
   selector: 'app-player',
   standalone: true,
-  imports: [CommonModule],
-  templateUrl: './player.component.html',
-  styleUrl: './player.component.css'
+  imports: [CommonModule, RouterLink],
+  templateUrl: './players.component.html',
+  styleUrl: './players.component.css'
 })
-export class PlayerComponent {
+export class PlayersComponent {
 
   public player = inject(AudioPlayerService);
 
